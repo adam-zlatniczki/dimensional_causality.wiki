@@ -1,0 +1,1 @@
+Present some basic ideas and strongly related mathematical concepts that are essential to be able to successfully apply Dimensional Causality in practice.
