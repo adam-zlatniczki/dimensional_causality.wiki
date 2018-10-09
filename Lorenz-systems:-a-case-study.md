@@ -1,0 +1,1 @@
+Here we present a case study of two Lorenz systems, where the first system is directly coupled into the second. This case study aims to give a kind-of mindset and familiarity to our causality analysis method.
