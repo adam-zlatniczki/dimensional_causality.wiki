@@ -1,4 +1,9 @@
 # Preprocessing
+As for any statistical method, data should be fed in a proper form. One of our crucial assumptions is that the data comes from a stable dynamical system: the time series must be stationary. You can check that for example with the augmented Dickey-Fuller unit root test. If your data is not stationary, then you have to first transform it.
+
+If your data doesn't come from a dynamical system, then you should turn to other methods. If your data does come from a dynamical system, but it's noisy, then you must remove the noise. There are several methods for removing noise, but this also requires field expertise.
+
+Finally, the scale of the two time series must match, otherwise one will dominate the other in the L2 distance. There are several ways to handle this. We found that [0,1] (or feature) scaling, z-scores, and quantile (or rank) normalization are proper choices.
 
 # Time-delay embedding (_emb_dim_ and _tau_)
 The preprocessed time series are embedded into an _emb_dim_ dimensional space with lag _tau_, according to Takens' theorem. Both _emb_dim_ and _tau_ are parameters of our model that have to be specified. Takens showed that _emb_dim = 2d + 1_ (where _d_ is the true dimension) is a sufficient  choice for the embedding dimension  in order to reconstruct dynamics, but unfortunately the true dimension is usually unknown - one may have to consult with a field expert who has sufficient knowledge about the dynamical system at hand and can give a proper estimation of the true dimension. If this is not possible, one  can use several methods proposed in the literature for the selection of _emb_dim_. The correct value of _emb_dim_ can be determined by searching for a plateau (saturation effect) in invariant quantities (such as intrinsic dimensionality) or by using the false nearest neighbour method. 
@@ -16,3 +21,8 @@ Measuring the intrinsic dimension relies on the size of balls we consider. We us
 
 # Robustness of inference (_eps_)
 Local dimension estimates may vary a lot due to the difference in shape and density of certain sections of an attractor. To this end, outliers will most probably occur. The dimension of the attractor is the given by the expected value of local dimensions, therefore we apply a robust estimator of location, the trimmed mean: we calculate the mean after dropping the upper and lower _eps_ * 100% of the local estimates.
+
+# Speed of calculating probabilities (_c_ and _bins_)
+**Finding _c_.** In order to calculate case probabilities we would have to calculate nested integrals with infinite range. To avoid this we decrease the range by noting that we have to integrate Gaussian distributions, therefore we set the range as [mean - c*std, mean + c*std]. By default we use _c = 3_, which means that only 0.3% is cut off at the tails, yet we get a finite, small range which is easier to integrate over.
+
+**Finding _bins_.** This range is then divided into a number of bins, which are specified by _bins_. The more bins we set, the more accurate the probabilities become, at the expense of higher computation time (since calculating 4 nested integrals requires O(_bins_^4) steps). Since the range is usually very small, even lower numbers of bins work very well. We set it by default to 20. You can always set it higher and check how much your results change.
