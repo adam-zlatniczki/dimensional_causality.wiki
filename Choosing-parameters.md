@@ -10,3 +10,9 @@ The first insignificant lag in the autocorrelation function (ACF) could be used 
 
 # Manifold postprocessing (_downsample_rate_)
 For example continuous dynamics (like a Lorenz system) evolve rather slowly and in a thread-like manner - if one does not choose a sufficiently large neighbourhood when estimating the local dimension at a point the manifold may seem one-dimensional, because the nearest points will all lie on the same thread. This effect is similar to sampling a slow process with too high frequency. This may be handled by down-sampling the manifold, which means re-sampling it with a lower frequency in a way such that the attractor will still get reconstructed.
+
+# K-range
+Measuring the intrinsic dimension relies on the size of balls we consider. We use the k-NN method to find balls in which dimension will be estimated - however, the choice of _k_ effects the estimation. If _k_ is too low, then the estimate may become "too local" and tend to 1 (see the Lorenz argument above), and if _k_ is too large, then it becomes "too global", since deformations of the manifold/attractor may bias the estimate, which wouldn't happen if smaller balls were used that adapt to the shape of the manifold better. To this end, one should apply a Bayesian approach: try several values of _k_. In practice, we found that _5 < k < 100_ is a good range, but this really depends on the dynamical system.
+
+# Robustness of inference (_eps_)
+Local dimension estimates may vary a lot due to the difference in shape and density of certain sections of an attractor. To this end, outliers will most probably occur. The dimension of the attractor is the given by the expected value of local dimensions, therefore we apply a robust estimator of location, the trimmed mean: we calculate the mean after dropping the upper and lower _eps_ * 100% of the local estimates.
