@@ -3,6 +3,6 @@ The following table contains features of the software and whether it is supporte
 | Feature | C++ | Python | R | MatLab
 | --- | :---: | :---: | :---: | :---: |
 | Basic inference | ✔️ | ✔️ | ✔️ | ❌ |
-| Plotting dimensions with 3*std. | ❌ | ✔️ | ✔️ | ❌ |
+| Plotting dimensions with stdev. | ❌ | ✔️ | ✔️ | ❌ |
 | Exporting data (used for plotting) | ✔️ | ✔️ | ✔️ | ❌ |
 | Inference from 4 manifolds instead of 2 time-series | ✔️ | ✔️ | ❌ | ❌ |
