@@ -1,6 +1,6 @@
 Welcome to the Dimensional Causality wiki!
 
-We are constantly working on making this wiki as useful as possible. You can track our progress in the _Projects_ page.
+We are constantly working on making this wiki as useful as possible. You can track our progress in the [Projects](https://github.com/adam-zlatniczki/dimensional_causality/projects) page.
 
 Now, let's get you familiar with what our package is capable of. Let's assume that we have two systems, X and Y (of which we have two time series measurements, x and y). There can be 5 cases of causality:
 
